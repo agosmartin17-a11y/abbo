@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Usuarios Registrados</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-strong: #eef2f7;
+      --text: #13293d;
+      --muted: #4f5b69;
+      --primary: #e63946;
+      --primary-dark: #d62839;
+      --border: #d8e2ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: radial-gradient(circle at top, rgba(230,57,70,0.12), transparent 28%), var(--bg);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.05;
+    }
+
+    header p {
+      color: var(--muted);
+      margin: 10px 0 0;
+      max-width: 620px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .button.secondary {
+      background: #1d2b3c;
+    }
+
+    .button:hover {
+      background: var(--primary-dark);
+    }
+
+    .button.secondary:hover {
+      background: #0f1725;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 16px 18px;
+      border-bottom: 1px solid #e7edf3;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-strong);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    tbody tr:hover {
+      background: #f5f8fb;
+    }
+
+    .status {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status.admin {
+      background: #fde8e8;
+      color: #b91c1c;
+    }
+
+    .status.user {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .message {
+      padding: 20px;
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      color: #664d03;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        padding: 24px;
+      }
+      header {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 720px) {
+      table {
+        min-width: 100%;
+      }
+      th, td {
+        padding: 14px 12px;
+      }
+      .actions {
+        width: 100%;
+      }
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Panel administrativo</h1>
+        <p>Consulta aquí a los usuarios registrados, accede a sus datos y navega rápido hacia las solicitudes.</p>
+      </div>
+      <div class="actions">
+        <a class="button secondary" href="home.html">Volver</a>
+        <a class="button" href="donacion.html">Registrar Donación</a>
+        <a class="button" href="requests.html">Solicitudes</a>
+        <button class="button" id="openCentersButton">Centros</button>
+        <button class="button" id="logoutButton">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div id="content"></div>
+  </div>
+
+  <script>
+    function getUser() {
+      const stored = localStorage.getItem('abboUser');
+      return stored ? JSON.parse(stored) : null;
+    }
+
+    function logout() {
+      localStorage.removeItem('abboUser');
+      window.location.href = 'login.html';
+    }
+
+    function renderNotAdmin() {
+      document.getElementById('content').innerHTML = `
+        <div class="message">
+          <strong>Acceso denegado:</strong> solo los administradores pueden ver esta página.
+        </div>
+      `;
+    }
+
+    async function loadUsers() {
+      const response = await fetch('/api/admin/users');
+      if (!response.ok) {
+        throw new Error('Error al cargar usuarios.');
+      }
+
+      const result = await response.json();
+      if (!result.ok) {
+        throw new Error(result.error || 'Error al cargar usuarios.');
+      }
+
+      return result.users;
+    }
+
+    async function loadCenters() {
+      const response = await fetch('/api/admin/centers');
+      if (!response.ok) {
+        throw new Error('Error al cargar centros de donación.');
+      }
+
+      const result = await response.json();
+      if (!result.ok) {
+        throw new Error(result.error || 'Error al cargar centros de donación.');
+      }
+
+      return result.centers;
+    }
+
+    async function createCenter(event) {
+      event.preventDefault();
+      const name = document.getElementById('centerName').value.trim();
+      const address = document.getElementById('centerAddress').value.trim();
+      const phone = document.getElementById('centerPhone').value.trim();
+
+      if (!name) {
+        alert('El nombre del centro es obligatorio.');
+        return;
+      }
+
+      const response = await fetch('/api/admin/centers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, address, phone })
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        alert(result.error || 'No se pudo crear el centro de donación.');
+        return;
+      }
+
+      document.getElementById('createCenterForm').reset();
+      await renderDashboard();
+    }
+
+    async function renderDashboard() {
+      try {
+        const [users, centers] = await Promise.all([loadUsers(), loadCenters()]);
+
+        const userRows = users.map(user => `
+          <tr>
+            <td>${user.id}</td>
+            <td>${user.nombre} ${user.apellido}</td>
+            <td>${user.email}</td>
+            <td>${user.blood_group || '-'}</td>
+            <td>${user.city || '-'}</td>
+            <td><span class="status ${user.role}">${user.role}</span></td>
+            <td>${new Date(user.created_at).toLocaleString('es-ES')}</td>
+          </tr>
+        `).join('');
+
+        const centerRows = centers.map(center => `
+          <tr>
+            <td>${center.id}</td>
+            <td>${center.name}</td>
+            <td>${center.address || '-'}</td>
+            <td>${center.phone || '-'}</td>
+            <td>${new Date(center.created_at).toLocaleString('es-ES')}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('content').innerHTML = `
+          <div class="card">
+            <h2>Usuarios registrados</h2>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Grupo</th>
+                    <th>Ciudad</th>
+                    <th>Rol</th>
+                    <th>Registrado</th>
+                  </tr>
+                </thead>
+                <tbody>${userRows}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" id="centerSectionCard" style="margin-top: 24px;">
+            <h2>Agregar centro de donación</h2>
+            <form id="createCenterForm">
+              <div style="display: grid; gap: 12px; margin-bottom: 18px; grid-template-columns: repeat(3, minmax(0, 1fr));">
+                <input id="centerName" type="text" placeholder="Nombre del centro" required style="padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);" />
+                <input id="centerAddress" type="text" placeholder="Dirección" style="padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);" />
+                <input id="centerPhone" type="text" placeholder="Teléfono" style="padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);" />
+              </div>
+              <button class="button" type="submit">Crear centro</button>
+            </form>
+
+            <h2 style="margin-top: 32px;">Centros de donación existentes</h2>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th>Creado</th>
+                  </tr>
+                </thead>
+                <tbody>${centerRows || '<tr><td colspan="5">No hay centros registrados todavía.</td></tr>'}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('createCenterForm').addEventListener('submit', createCenter);
+      } catch (error) {
+        document.getElementById('content').innerHTML = `<p>${error.message}</p>`;
+      }
+    }
+
+    function scrollToCenters() {
+      const centerSection = document.getElementById('centerSectionCard');
+      if (centerSection) {
+        centerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    const user = getUser();
+    document.getElementById('logoutButton').addEventListener('click', logout);
+    document.getElementById('openCentersButton').addEventListener('click', scrollToCenters);
+
+    if (!user) {
+      window.location.href = 'login.html';
+    } else if (user.role !== 'admin') {
+      renderNotAdmin();
+    } else {
+      renderDashboard();
+    }
+  </script>
+</body>
+</html>

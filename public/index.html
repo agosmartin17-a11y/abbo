@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Abbo - Banco de Sangre</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: rgba(255,255,255,0.95);
+      --text: #102a43;
+      --muted: #486581;
+      --primary: #e63946;
+      --primary-dark: #d62839;
+      --accent: #2a9d8f;
+      --border: rgba(16, 42, 67, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: radial-gradient(circle at top, rgba(230, 57, 70, 0.12), transparent 28%),
+                  linear-gradient(180deg, #f5f7fb 0%, #e1e8ed 100%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 44px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 24px;
+    }
+
+    .brand {
+      max-width: 640px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 4vw, 4.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+
+    .brand p {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .button,
+    .button.secondary {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .button {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .button:hover {
+      background: var(--primary-dark);
+    }
+
+    .button.secondary {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 12px 30px rgba(16, 42, 67, 0.12);
+    }
+
+    .card-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(16, 42, 67, 0.06);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .cards-grid {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 22px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .feature-dot {
+      min-width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--primary);
+      margin-top: 7px;
+    }
+
+    .feature-item span {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .developers {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .developer-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 1px solid rgba(16, 42, 67, 0.08);
+    }
+
+    .developer-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .developer-card small {
+      color: var(--muted);
+    }
+
+    .hero-image {
+      width: 100%;
+      border-radius: 32px;
+      min-height: 360px;
+      background: linear-gradient(180deg, rgba(230,99,70,0.20), rgba(255,255,255,0.8)),
+                  url('https://images.unsplash.com/photo-1519337265831-281ec6cc8514?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      box-shadow: 0 24px 60px rgba(16, 42, 67, 0.12);
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      font-size: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-pill {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 28px rgba(16, 42, 67, 0.06);
+    }
+
+    .feature-pill h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .feature-pill p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 960px) {
+      header,
+      .cards-grid,
+      .card-row,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        min-height: 280px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        padding: 24px 16px 32px;
+      }
+
+      .button,
+      .button.secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <h1>Abbo</h1>
+        <p>El centro de donaciones que une pacientes, donantes y profesionales. Registra donaciones, administra solicitudes y mantén un impacto real en la comunidad.</p>
+        <div class="hero-actions">
+          <a class="button" href="login.html">Iniciar sesión</a>
+          <a class="button secondary" href="registro.html">Registrarse</a>
+        </div>
+      </div>
+      <div class="hero-image"></div>
+    </header>
+
+    <div class="card-row">
+      <div class="card">
+        <h2>¿Por qué Abbo?</h2>
+        <p>Abbo te ayuda a gestionar de forma clara y sencilla todas las operaciones de un banco de sangre: desde la recepción de solicitudes hasta el registro de donaciones, con un panel administrativo pensado para equipos reales.</p>
+      </div>
+      <div class="card">
+        <h2>Para tu centro de donación</h2>
+        <div class="feature-list">
+          <div class="feature-item"><span class="feature-dot"></span><span>Gestión rápida de solicitudes de sangre.</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Registro seguro de donantes y pacientes.</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Panel administrativo con control total.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Convierte más vidas</h2>
+        <p>Un diseño accesible que facilita el seguimiento de donaciones, la comunicación con centros y la visualización de datos clave en todo momento.</p>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h2 class="section-title">Misión</h2>
+        <p>Apoyar a los centros de donación con una plataforma ágil, transparente y colaborativa. Que cada requerimiento de sangre encuentre un donante en el menor tiempo posible.</p>
+      </div>
+      <div class="card">
+        <h2 class="section-title">Visión</h2>
+        <p>Ser la herramienta de referencia para bancos de sangre y organizaciones de salud que desean coordinar donaciones con eficiencia y confianza.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 32px;">
+      <h2 class="section-title">Desarrolladores</h2>
+      <div class="developers">
+        <div class="developer-card">
+          <strong>Nombre del desarrollador 1</strong>
+          <small>Rol: Desarrollador Full Stack</small>
+          <p>Contacto: correo@example.com</p>
+        </div>
+        <div class="developer-card">
+          <strong>Nombre del desarrollador 2</strong>
+          <small>Rol: Diseñador UI/UX</small>
+          <p>Contacto: correo@example.com</p>
+        </div>
+        <div class="developer-card">
+          <strong>Nombre del desarrollador 3</strong>
+          <small>Rol: Responsable de Proyecto</small>
+          <p>Contacto: correo@example.com</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 34px;">
+      <div class="feature-pill">
+        <h3>Inicio rápido</h3>
+        <p>Accede a tu cuenta, revisa solicitudes recientes y comienza a registrar donaciones con un solo clic.</p>
+      </div>
+      <div class="feature-pill">
+        <h3>Equipo de soporte</h3>
+        <p>Incluye datos de desarrolladores, responsables y contactos para que tu centro siempre tenga respaldo técnico.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

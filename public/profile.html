@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil - Abbo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f7fb;
+      color: #102a43;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      padding: 28px 24px;
+      background: linear-gradient(180deg, #e63946 0%, #d62839 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .brand,
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand h2,
+    .brand span,
+    .profile strong,
+    .profile span {
+      margin: 0;
+    }
+
+    .brand h2 {
+      font-size: 28px;
+      letter-spacing: 0.08em;
+    }
+
+    .profile img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 6px;
+    }
+
+    .profile strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .profile span {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 14px;
+    }
+
+    .menu {
+      display: grid;
+      gap: 10px;
+    }
+
+    .menu a {
+      display: block;
+      padding: 13px 16px;
+      border-radius: 14px;
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.2s ease;
+    }
+
+    .menu a.active,
+    .menu a:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .main {
+      padding: 34px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 34px;
+    }
+
+    .header p {
+      margin: 10px 0 0;
+      color: #5f6d7a;
+      line-height: 1.6;
+    }
+
+    .section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-weight: 700;
+      color: #334e68;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      color: #102a43;
+      background: #f8fafc;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn {
+      background: #e63946;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #f8fafc;
+      color: #102a43;
+      border: 1px solid #cbd5e1;
+    }
+
+    .notice {
+      margin-top: 18px;
+      color: #22543d;
+      background: #ecfdf5;
+      border: 1px solid #c6f6d5;
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="https://cdn-icons-png.flaticon.com/512/1972/1972630.png" alt="Abbo">
+        <div>
+          <h2>Abbo</h2>
+          <span>Banco de sangre</span>
+        </div>
+      </div>
+
+      <div class="profile">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Perfil">
+        <div>
+          <strong id="profileName">Nombre</strong>
+          <span id="profileGroup">Grupo</span>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="home.html">Inicio</a>
+        <a href="profile.html" class="active">Mi Perfil</a>
+        <a href="historial.html">Historial</a>
+        <a href="#">Disponibilidad</a>
+        <a href="requests.html">Solicitudes</a>
+        <a href="#">Mensajes</a>
+        <a href="admin.html" id="adminPageLink" style="display:none">Administración</a>
+        <a href="#" id="logoutButton">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <div>
+          <h1>Mi Perfil</h1>
+          <p>Actualiza tus datos personales, domicilio y teléfono.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" placeholder="Nombre" required>
+          </div>
+          <div class="field">
+            <label for="apellido">Apellido</label>
+            <input id="apellido" type="text" placeholder="Apellido" required>
+          </div>
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" type="email" placeholder="correo@ejemplo.com" required>
+          </div>
+          <div class="field">
+            <label for="phone">Teléfono</label>
+            <input id="phone" type="tel" placeholder="+54 9 11 1234 5678">
+          </div>
+          <div class="field">
+            <label for="city">Ciudad</label>
+            <input id="city" type="text" placeholder="Ciudad" required>
+          </div>
+          <div class="field">
+            <label for="address">Domicilio</label>
+            <input id="address" type="text" placeholder="Calle 123, Barrio">
+          </div>
+          <div class="field">
+            <label for="blood_group">Grupo sanguíneo</label>
+            <select id="blood_group">
+              <option value="">Selecciona tu grupo</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="saveButton" class="btn">Guardar cambios</button>
+          <a href="home.html" class="btn-secondary">Volver al inicio</a>
+        </div>
+
+        <div id="profileMessage" class="notice" style="display:none"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function getUser() {
+      const stored = localStorage.getItem('abboUser');
+      return stored ? JSON.parse(stored) : null;
+    }
+
+    function logout() {
+      localStorage.removeItem('abboUser');
+      window.location.href = 'login.html';
+    }
+
+    function showMessage(text, success = true) {
+      const message = document.getElementById('profileMessage');
+      message.textContent = text;
+      message.style.display = 'block';
+      message.style.background = success ? '#ecfdf5' : '#ffebee';
+      message.style.color = success ? '#22543d' : '#8b1a1a';
+      message.style.borderColor = success ? '#c6f6d5' : '#fecaca';
+    }
+
+    async function loadProfile(user) {
+      document.getElementById('profileName').textContent = `${user.nombre} ${user.apellido}`;
+      document.getElementById('profileGroup').textContent = `Donante ${user.blood_group || 'N/A'}`;
+
+      if (user.role === 'admin') {
+        document.getElementById('adminPageLink').style.display = 'block';
+      }
+
+      const response = await fetch(`/api/user/profile?userId=${encodeURIComponent(user.id)}`);
+      if (!response.ok) {
+        return;
+      }
+      const result = await response.json();
+      if (!result.ok) {
+        return;
+      }
+
+      const profile = result.user;
+      document.getElementById('nombre').value = profile.nombre || '';
+      document.getElementById('apellido').value = profile.apellido || '';
+      document.getElementById('email').value = profile.email || '';
+      document.getElementById('phone').value = profile.phone || '';
+      document.getElementById('city').value = profile.city || '';
+      document.getElementById('address').value = profile.address || '';
+      document.getElementById('blood_group').value = profile.blood_group || '';
+    }
+
+    async function saveProfile(userId) {
+      const nombre = document.getElementById('nombre').value.trim();
+      const apellido = document.getElementById('apellido').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const blood_group = document.getElementById('blood_group').value;
+
+      if (!nombre || !apellido || !email || !city) {
+        showMessage('Completa los datos requeridos antes de guardar.', false);
+        return;
+      }
+
+      const response = await fetch('/api/user/profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, nombre, apellido, email, blood_group, city, address, phone })
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        showMessage(result.error || 'No se pudo guardar el perfil.', false);
+        return;
+      }
+
+      localStorage.setItem('abboUser', JSON.stringify(result.user));
+      document.getElementById('profileName').textContent = `${result.user.nombre} ${result.user.apellido}`;
+      document.getElementById('profileGroup').textContent = `Donante ${result.user.blood_group || 'N/A'}`;
+      showMessage('Perfil actualizado correctamente.');
+    }
+
+    function initProfile() {
+      const user = getUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.getElementById('logoutButton').addEventListener('click', function (event) {
+        event.preventDefault();
+        logout();
+      });
+
+      document.getElementById('saveButton').addEventListener('click', function (event) {
+        event.preventDefault();
+        saveProfile(user.id);
+      });
+
+      loadProfile(user);
+    }
+
+    initProfile();
+  </script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requisitos para Donar - Banco de Sangre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:       #B91C1C;
+      --red-dark:  #991B1B;
+      --red-light: #FEE2E2;
+      --red-mid:   #FCA5A5;
+      --gray-50:   #F9FAFB;
+      --gray-100:  #F3F4F6;
+      --gray-300:  #D1D5DB;
+      --gray-500:  #6B7280;
+      --gray-700:  #374151;
+      --gray-900:  #111827;
+      --white:     #FFFFFF;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--gray-50);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--red-light);
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-brand .drop-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--red);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-brand .drop-icon::after {
+      content: '+';
+      transform: rotate(45deg);
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .nav-brand span {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gray-500);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-back:hover { color: var(--red); }
+
+    .nav-back svg { width: 16px; height: 16px; }
+
+    /* ── HERO STRIP ── */
+    .hero-strip {
+      background: linear-gradient(135deg, var(--red) 0%, #7F1D1D 100%);
+      padding: 40px 32px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 70%);
+    }
+
+    .hero-strip .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-strip h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .hero-strip p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      font-weight: 500;
+    }
+
+    /* ── MAIN CARD ── */
+    .page-wrap {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px 60px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 680px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--red-light);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--red-mid);
+    }
+
+    .card-header .icon-wrap {
+      width: 42px;
+      height: 42px;
+      background: var(--red);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-header .icon-wrap svg {
+      width: 22px;
+      height: 22px;
+      color: white;
+    }
+
+    .card-header-text h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--red-dark);
+    }
+
+    .card-header-text p {
+      font-size: 13px;
+      color: var(--red);
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .progress-bar-wrap {
+      background: var(--gray-100);
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-500);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .progress-label span:last-child { color: var(--red); }
+
+    .progress-track {
+      background: var(--gray-200, #E5E7EB);
+      border-radius: 100px;
+      height: 7px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red) 0%, #DC2626 100%);
+      border-radius: 100px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* ── REQUIREMENTS LIST ── */
+    .req-list {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .req-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--gray-100);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      background: var(--white);
+      user-select: none;
+    }
+
+    .req-item:hover {
+      border-color: var(--red-mid);
+      background: #FFF5F5;
+      transform: translateX(2px);
+    }
+
+    .req-item.checked {
+      border-color: var(--red);
+      background: var(--red-light);
+    }
+
+    .req-item input[type="checkbox"] {
+      display: none;
+    }
+
+    .custom-check {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--gray-300);
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+      background: var(--white);
+    }
+
+    .req-item.checked .custom-check {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .custom-check svg {
+      width: 13px;
+      height: 13px;
+      color: white;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.15s, transform 0.2s;
+    }
+
+    .req-item.checked .custom-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .req-text {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .req-item.checked .req-text {
+      color: var(--red-dark);
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 28px 0;
+    }
+
+    .section-divider span {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      white-space: nowrap;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-200, #E5E7EB);
+    }
+
+    /* ── FOOTER CARD ── */
+    .card-footer {
+      padding: 0 28px 28px;
+    }
+
+    .all-checked-notice {
+      display: none;
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #166534;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .all-checked-notice.visible { display: flex; }
+
+    .all-checked-notice svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(185,28,28,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(185,28,28,0.45);
+    }
+
+    .btn-submit:active { transform: translateY(0); }
+
+    .btn-submit svg { width: 20px; height: 20px; }
+
+    .login-link {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--gray-500);
+      font-weight: 600;
+    }
+
+    .login-link a {
+      color: var(--red);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .login-link a:hover { text-decoration: underline; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card { animation: fadeUp 0.4s ease both; }
+
+    .req-item {
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .req-item:nth-child(1)  { animation-delay: 0.05s; }
+    .req-item:nth-child(2)  { animation-delay: 0.08s; }
+    .req-item:nth-child(3)  { animation-delay: 0.11s; }
+    .req-item:nth-child(4)  { animation-delay: 0.14s; }
+    .req-item:nth-child(5)  { animation-delay: 0.17s; }
+    .req-item:nth-child(6)  { animation-delay: 0.20s; }
+    .req-item:nth-child(7)  { animation-delay: 0.23s; }
+    .req-item:nth-child(8)  { animation-delay: 0.26s; }
+    .req-item:nth-child(9)  { animation-delay: 0.29s; }
+    .req-item:nth-child(10) { animation-delay: 0.32s; }
+    .req-item:nth-child(11) { animation-delay: 0.35s; }
+    .req-item:nth-child(12) { animation-delay: 0.38s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <div class="drop-icon"></div>
+      <span>Banco de Sangre</span>
+    </a>
+    <a href="requisitos-home.html" class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      Volver al inicio
+    </a>
+  </nav>
+
+  <!-- HERO STRIP -->
+  <div class="hero-strip">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      Paso 2 de 2
+    </div>
+    <h1>Requisitos para Ser Donante</h1>
+    <p>Confirmá que cumplís con todas las condiciones antes de registrarte</p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="page-wrap">
+    <div class="card">
+
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 11 12 14 22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <div class="card-header-text">
+          <h2>Lista de verificación</h2>
+          <p>Marcá cada condición que cumplís</p>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-bar-wrap">
+        <div class="progress-label">
+          <span>Progreso</span>
+          <span id="progressLabel">0 / 12 completados</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Requirements -->
+      <div class="req-list" id="reqList">
+
+        <div class="section-divider"><span>Condiciones básicas</span></div>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="edad">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">Tener entre 16 y 65 años de edad</span>
+        </label>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="peso">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">Pesar más de 50 kilos</span>
+        </label>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="salud">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">Tener buen estado de salud general</span>
+        </label>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="desayuno">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">Haber desayunado previamente a la donación</span>
+        </label>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="dni">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">Concurrir con DNI vigente</span>
+        </label>
+
+        <div class="section-divider"><span>Impedimentos temporarios</span></div>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="impedimentos">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">No tener impedimentos temporarios ni definitivos para donar</span>
+        </label>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="tatuajes">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">No haber tenido tatuajes o perforaciones en el último año</span>
+        </label>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="riesgo">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">No haber tenido relaciones sexuales ocasionales o de riesgo en el último año</span>
+        </label>
+
+        <div class="section-divider"><span>Antecedentes de salud</span></div>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="enfermedades">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">No tener enfermedades cardíacas, pulmonares, renales, tuberculosis, anemia, hemofilia, úlcera activa, cáncer ni trastornos de coagulación</span>
+        </label>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="hepatitis">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">No tener antecedentes de hepatitis B o C, Chagas ni ACV</span>
+        </label>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="drogas">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">No ser usuario de drogas</span>
+        </label>
+
+        <label class="req-item" onclick="toggle(this)">
+          <input type="checkbox" id="vih">
+          <div class="custom-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="req-text">No ser portador del virus VIH</span>
+        </label>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="card-footer">
+
+        <div class="all-checked-notice" id="allCheckedNotice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          ¡Perfecto! Cumplís todos los requisitos para ser donante.
+        </div>
+
+        <button class="btn-submit" onclick="finalizarRegistro()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 13l4 4L19 7"/>
+          </svg>
+          Finalizar Registro
+        </button>
+
+        <p class="login-link">¿Ya tenés cuenta? <a href="login.html">Iniciá sesión aquí</a></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const IDS = ['edad','peso','salud','desayuno','dni','impedimentos','tatuajes','riesgo','enfermedades','hepatitis','drogas','vih'];
+    const TOTAL = IDS.length;
+
+    function toggle(labelEl) {
+      const cb = labelEl.querySelector('input[type="checkbox"]');
+      cb.checked = !cb.checked;
+      labelEl.classList.toggle('checked', cb.checked);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const checked = IDS.filter(id => document.getElementById(id).checked).length;
+      const pct = Math.round((checked / TOTAL) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = checked + ' / ' + TOTAL + ' completados';
+      document.getElementById('allCheckedNotice').classList.toggle('visible', checked === TOTAL);
+    }
+
+    function finalizarRegistro() {
+      const cumple = IDS.every(id => document.getElementById(id).checked);
+      if (cumple) {
+        alert('¡Perfecto! Cumplís todos los requisitos. Sos un donante. Ahora vas al inicio.');
+        window.location.href = 'requisitos-home.html';
+      } else {
+        alert('No cumplís todos los requisitos. Quedás registrado como receptor. Ahora vas al inicio.');
+        window.location.href = 'requisitos-home.html';
+      }
+    }
+  </script>
+
+</body>
+</html>

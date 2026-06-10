@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Donación - Abbo</title>
+  <style>
+    :root {
+      --primary: #e63946;
+      --primary-dark: #d62839;
+      --surface: #ffffff;
+      --background: #f5f7fb;
+      --text: #19232d;
+      --muted: #5f6c7b;
+      --border: #dce2ea;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--text);
+      background: var(--background);
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      color: var(--muted);
+      margin: 10px 0 0;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .button.secondary {
+      background: #1d3557;
+    }
+
+    .button:hover {
+      background: var(--primary-dark);
+    }
+
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .message {
+      padding: 18px 20px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      border: 1px solid;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #334e68;
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      color: var(--text);
+      background: #f8fafc;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-results.active {
+      display: block;
+    }
+
+    .search-item {
+      padding: 12px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+
+    .search-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-item:hover {
+      background: #f8fafc;
+    }
+
+    .search-item strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .search-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .request-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .request-item {
+      padding: 16px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f8fafc;
+    }
+
+    .request-item:hover {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .request-item.selected {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+    }
+
+    .request-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .request-header strong {
+      font-size: 16px;
+    }
+
+    .request-info {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .info-box {
+      padding: 16px;
+      border-radius: 14px;
+      border-left: 4px solid;
+      margin-bottom: 16px;
+    }
+
+    .info-box.donor {
+      background: #f0fdf4;
+      border-left-color: #16a34a;
+    }
+
+    .info-box.pacient {
+      background: #fef3c7;
+      border-left-color: #f59e0b;
+    }
+
+    .info-box p {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Registrar donación</h1>
+        <p>Crea un nuevo registro de donación y asígnalo a un paciente registrado.</p>
+      </div>
+      <div class="actions">
+        <a class="button secondary" href="admin.html">Volver</a>
+      </div>
+    </header>
+
+    <div id="message"></div>
+
+    <div class="card">
+      <h2 class="section-title">Paso 1: Selecciona una solicitud pendiente</h2>
+      <div id="requestList" class="request-list">
+        <p style="color: var(--muted); margin: 0;">Cargando solicitudes...</p>
+      </div>
+    </div>
+
+    <div id="formSection" class="card" style="display: none;">
+      <h2 class="section-title">Paso 2: Completa los datos de la donación</h2>
+
+      <div id="donorInfoBox" class="info-box donor" style="display: none;">
+        <strong>Información del donante:</strong>
+        <p>Nombre: <span id="donorName"></span></p>
+        <p>Grupo: <span id="donorGroup"></span></p>
+      </div>
+
+      <form id="donationForm">
+        <div class="form-grid">
+          <div class="field full search-box">
+            <label for="pacientSearch">Buscar paciente/receptor</label>
+            <input id="pacientSearch" type="text" placeholder="Busca por nombre, apellido o email" autocomplete="off">
+            <div id="pacientSearchResults" class="search-results"></div>
+          </div>
+
+          <div id="pacientInfoBox" class="info-box pacient" style="display: none;">
+            <strong>Paciente seleccionado:</strong>
+            <p>Nombre: <span id="pacientName"></span></p>
+            <p>Email: <span id="pacientEmail"></span></p>
+          </div>
+
+          <div class="field">
+            <label for="donationDate">Fecha de donación</label>
+            <input id="donationDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="location">Ubicación/Centro de donación</label>
+            <input id="location" type="text" placeholder="Ej: Hospital Central, Clínica San Martín" required>
+            <button type="button" class="button secondary" id="loadCentersButton" style="margin-top: 12px;">Cargar centros de donación</button>
+          </div>
+          <div id="centerPicker" class="info-box pacient" style="display: none; margin-top: 16px;">
+            <strong>Centros disponibles:</strong>
+            <div id="centerList" style="margin-top: 12px;"></div>
+          </div>
+          <div class="field full">
+            <label for="notes">Notas adicionales</label>
+            <textarea id="notes" placeholder="Información adicional (opcional)"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="button">Guardar donación</button>
+          <button type="button" id="cancelBtn" class="button secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="donationsSection" class="card" style="display: none;">
+      <h2 class="section-title">Donaciones registradas</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Donante</th>
+              <th>Paciente</th>
+              <th>Grupo</th>
+              <th>Ubicación</th>
+            </tr>
+          </thead>
+          <tbody id="donationsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getUser() {
+      const stored = localStorage.getItem('abboUser');
+      return stored ? JSON.parse(stored) : null;
+    }
+
+    function showMessage(text, type = 'info') {
+      const messageDiv = document.getElementById('message');
+      messageDiv.textContent = text;
+      messageDiv.className = `message ${type}`;
+      messageDiv.style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    let selectedRequest = null;
+    let selectedPacient = null;
+
+    async function loadPendingRequests() {
+      try {
+        const response = await fetch('/api/admin/pending-requests');
+        if (!response.ok) {
+          showMessage('Error al cargar solicitudes.', 'error');
+          return;
+        }
+
+        const result = await response.json();
+        if (!result.ok || !result.requests) {
+          showMessage(result.error || 'No se pudieron cargar solicitudes.', 'error');
+          return;
+        }
+
+        const requests = result.requests;
+        const listDiv = document.getElementById('requestList');
+
+        if (requests.length === 0) {
+          listDiv.innerHTML = '<p style="color: var(--muted); margin: 0;">No hay solicitudes pendientes.</p>';
+          return;
+        }
+
+        listDiv.innerHTML = requests.map(req => `
+          <div class="request-item" data-id="${req.id}" data-user-id="${req.user_id}" 
+               data-donor-name="${req.nombre} ${req.apellido}" data-donor-group="${req.donor_blood_group}">
+            <div class="request-header">
+              <strong>${req.hospital}</strong>
+              <span class="status-badge">${req.status}</span>
+            </div>
+            <div class="request-info">
+              <p><strong>Donante:</strong> ${req.nombre} ${req.apellido}</p>
+              <p><strong>Grupo:</strong> ${req.blood_group || 'No especificado'}</p>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.request-item').forEach(item => {
+          item.addEventListener('click', selectRequest);
+        });
+      } catch (error) {
+        console.error('Error:', error);
+        showMessage('Error al obtener solicitudes.', 'error');
+      }
+    }
+
+    function selectRequest(e) {
+      const item = e.currentTarget;
+      document.querySelectorAll('.request-item').forEach(x => x.classList.remove('selected'));
+      item.classList.add('selected');
+
+      selectedRequest = {
+        id: parseInt(item.dataset.id),
+        userId: parseInt(item.dataset.userId),
+        donorName: item.dataset.donorName,
+        donorGroup: item.dataset.donorGroup,
+      };
+
+      document.getElementById('donorName').textContent = selectedRequest.donorName;
+      document.getElementById('donorGroup').textContent = selectedRequest.donorGroup || 'N/A';
+      document.getElementById('donorInfoBox').style.display = 'block';
+      document.getElementById('formSection').style.display = 'block';
+      document.getElementById('donationDate').value = new Date().toISOString().split('T')[0];
+
+      selectedPacient = null;
+      document.getElementById('pacientSearch').value = '';
+      document.getElementById('pacientInfoBox').style.display = 'none';
+    }
+
+    async function searchPacients(query) {
+      if (!query.trim()) {
+        document.getElementById('pacientSearchResults').classList.remove('active');
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/users/search?q=${encodeURIComponent(query)}`);
+        if (!response.ok) return;
+
+        const result = await response.json();
+        if (!result.ok || !result.users) return;
+
+        const resultsDiv = document.getElementById('pacientSearchResults');
+        resultsDiv.innerHTML = result.users.map(user => `
+          <div class="search-item" data-id="${user.id}" data-name="${user.nombre} ${user.apellido}" 
+               data-email="${user.email}" data-group="${user.blood_group}">
+            <strong>${user.nombre} ${user.apellido}</strong>
+            <span>${user.email} • ${user.blood_group || 'Sin grupo'}</span>
+          </div>
+        `).join('');
+
+        resultsDiv.classList.add('active');
+        document.querySelectorAll('.search-item').forEach(item => {
+          item.addEventListener('click', selectPacient);
+        });
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    function selectPacient(e) {
+      const item = e.currentTarget;
+      selectedPacient = {
+        id: parseInt(item.dataset.id),
+        name: item.dataset.name,
+        email: item.dataset.email,
+      };
+
+      document.getElementById('pacientSearch').value = selectedPacient.name;
+      document.getElementById('pacientSearchResults').classList.remove('active');
+      document.getElementById('pacientName').textContent = selectedPacient.name;
+      document.getElementById('pacientEmail').textContent = selectedPacient.email;
+      document.getElementById('pacientInfoBox').style.display = 'block';
+    }
+
+    async function saveDonation(e) {
+      e.preventDefault();
+
+      if (!selectedRequest) {
+        showMessage('Selecciona una solicitud primero.', 'error');
+        return;
+      }
+
+      if (!selectedPacient) {
+        showMessage('Selecciona un paciente.', 'error');
+        return;
+      }
+
+      const donationDate = document.getElementById('donationDate').value;
+      const location = document.getElementById('location').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!donationDate || !location) {
+        showMessage('Completa los campos requeridos.', 'error');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/donation/record', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            requestId: selectedRequest.id,
+            donorId: selectedRequest.userId,
+            pacientId: selectedPacient.id,
+            donationDate,
+            location,
+            notes,
+          }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+          showMessage(result.error || 'Error al guardar.', 'error');
+          return;
+        }
+
+        showMessage('¡Donación registrada exitosamente!', 'success');
+        document.getElementById('donationForm').reset();
+        document.getElementById('formSection').style.display = 'none';
+        selectedRequest = null;
+        selectedPacient = null;
+        document.querySelectorAll('.request-item').forEach(x => x.classList.remove('selected'));
+        await loadDonations();
+        await loadPendingRequests();
+      } catch (error) {
+        console.error('Error:', error);
+        showMessage('Error al guardar la donación.', 'error');
+      }
+    }
+
+    async function loadDonationCenters() {
+      try {
+        const response = await fetch('/api/admin/centers');
+        if (!response.ok) {
+          showMessage('No se pudieron cargar los centros de donación.', 'error');
+          return;
+        }
+
+        const result = await response.json();
+        if (!result.ok) {
+          showMessage(result.error || 'No se pudieron cargar los centros de donación.', 'error');
+          return;
+        }
+
+        renderDonationCenters(result.centers || []);
+      } catch (error) {
+        console.error('Error al cargar centros:', error);
+        showMessage('No se pudieron cargar los centros de donación.', 'error');
+      }
+    }
+
+    function renderDonationCenters(centers) {
+      const picker = document.getElementById('centerPicker');
+      const list = document.getElementById('centerList');
+      if (!centers.length) {
+        list.innerHTML = '<p style="margin: 0;">No hay centros registrados. Puedes escribir la ubicación manualmente.</p>';
+      } else {
+        list.innerHTML = centers.map(center => `
+          <div class="search-item center-item" data-name="${center.name}" data-address="${center.address || ''}" data-phone="${center.phone || ''}">
+            <strong>${center.name}</strong>
+            <span>${center.address || 'Sin dirección'}${center.phone ? ' • ' + center.phone : ''}</span>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.center-item').forEach(item => {
+          item.addEventListener('click', selectCenter);
+        });
+      }
+
+      picker.style.display = 'block';
+    }
+
+    function selectCenter(e) {
+      const item = e.currentTarget;
+      const name = item.dataset.name;
+      const address = item.dataset.address;
+      const phone = item.dataset.phone;
+      const composedLocation = `${name}${address ? ', ' + address : ''}${phone ? ' (' + phone + ')' : ''}`;
+      document.getElementById('location').value = composedLocation;
+      document.getElementById('centerPicker').style.display = 'none';
+      showMessage(`Centro seleccionado: ${name}`, 'success');
+    }
+
+    async function loadDonations() {
+      try {
+        const response = await fetch('/api/admin/donations');
+        if (!response.ok) return;
+
+        const result = await response.json();
+        if (!result.ok || !result.donations) return;
+
+        const table = document.getElementById('donationsTable');
+        const donations = result.donations || [];
+
+        table.innerHTML = donations.map(d => `
+          <tr>
+            <td>${new Date(d.date).toLocaleDateString('es-ES')}</td>
+            <td>${d.donor_nombre} ${d.donor_apellido}</td>
+            <td>${d.pacient_nombre ? `${d.pacient_nombre} ${d.pacient_apellido}` : 'N/A'}</td>
+            <td>${d.blood_group || 'N/A'}</td>
+            <td>${d.location || '-'}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('donationsSection').style.display = 'block';
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    function init() {
+      const user = getUser();
+      if (!user || user.role !== 'admin') {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      loadPendingRequests();
+      loadDonations();
+
+      document.getElementById('pacientSearch').addEventListener('input', (e) => {
+        searchPacients(e.target.value);
+      });
+
+      document.getElementById('loadCentersButton').addEventListener('click', loadDonationCenters);
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-box')) {
+          document.getElementById('pacientSearchResults').classList.remove('active');
+        }
+      });
+
+      document.getElementById('donationForm').addEventListener('submit', saveDonation);
+
+      document.getElementById('cancelBtn').addEventListener('click', () => {
+        document.getElementById('formSection').style.display = 'none';
+        document.getElementById('donationForm').reset();
+        selectedRequest = null;
+        selectedPacient = null;
+        document.querySelectorAll('.request-item').forEach(x => x.classList.remove('selected'));
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

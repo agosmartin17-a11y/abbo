@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historial de Donaciones - Abbo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, system-ui, sans-serif;
+      background: #f6f8fb;
+      color: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      padding: 28px 24px;
+      background: #14304d;
+      color: #f8fafc;
+    }
+
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .sidebar .brand h2,
+    .sidebar .brand span {
+      margin: 0;
+      color: #f8fafc;
+    }
+
+    .sidebar .profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 18px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+    }
+
+    .sidebar .profile img {
+      width: 48px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 6px;
+    }
+
+    .sidebar .profile strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .sidebar .profile span {
+      color: #d1d5db;
+      font-size: 14px;
+    }
+
+    .sidebar .menu {
+      display: grid;
+      gap: 12px;
+    }
+
+    .sidebar .menu a {
+      display: block;
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      text-decoration: none;
+      border-radius: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .sidebar .menu a:hover,
+    .sidebar .menu a.active {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .main {
+      padding: 32px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .welcome h1 {
+      margin: 0;
+      font-size: 34px;
+      letter-spacing: -0.02em;
+    }
+
+    .welcome p {
+      margin: 12px 0 0;
+      color: #6b7280;
+      line-height: 1.7;
+    }
+
+    .section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: #6b7280;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #1e40af;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .history-item {
+      padding: 20px;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      background: #f8fafc;
+    }
+
+    .history-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .history-item span {
+      display: inline-block;
+      margin-right: 12px;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .history-empty,
+    .history-error {
+      color: #475569;
+      padding: 24px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 18px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="https://cdn-icons-png.flaticon.com/512/1972/1972630.png" alt="Abbo" width="44" style="filter: invert(1);" />
+        <div>
+          <h2>Abbo</h2>
+          <span>Banco de sangre</span>
+        </div>
+      </div>
+
+      <div class="profile">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Perfil" />
+        <div>
+          <strong id="profileName">Nombre</strong>
+          <span id="profileGroup">Grupo</span>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="home.html">Inicio</a>
+        <a href="profile.html">Mi Perfil</a>
+        <a href="historial.html" class="active">Historial</a>
+        <a href="#">Disponibilidad</a>
+        <a href="requests.html">Solicitudes</a>
+        <a href="#">Mensajes</a>
+        <a href="admin.html" id="adminPageLink" style="display:none">Administración</a>
+        <a href="#" id="logoutButton">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="header">
+        <div class="welcome">
+          <h1>Historial de Donaciones</h1>
+          <p>Revisa todas tus donaciones registradas en mi cuenta.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Tus donaciones</h2>
+            <p id="historySubtitle">Cargando historial...</p>
+          </div>
+          <a class="btn" href="home.html">Volver al inicio</a>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <div class="history-empty">Cargando historial de donaciones...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function getUser() {
+      const stored = localStorage.getItem('abboUser');
+      return stored ? JSON.parse(stored) : null;
+    }
+
+    function logout() {
+      localStorage.removeItem('abboUser');
+      window.location.href = 'login.html';
+    }
+
+    function formatDate(dateValue) {
+      if (!dateValue) return 'N/A';
+      const date = new Date(dateValue);
+      return date.toLocaleDateString('es-ES', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      });
+    }
+
+    async function loadDonationHistory(userId) {
+      try {
+        const response = await fetch(`/api/user/donations?userId=${encodeURIComponent(userId)}`);
+        const result = await response.json();
+
+        const historyList = document.getElementById('historyList');
+        const historySubtitle = document.getElementById('historySubtitle');
+        historyList.innerHTML = '';
+
+        if (!response.ok || !result.ok) {
+          historySubtitle.textContent = 'No se pudo cargar el historial.';
+          historyList.innerHTML = '<div class="history-error">Ocurrió un error al obtener los registros. Intenta nuevamente.</div>';
+          return;
+        }
+
+        const donations = result.donations || [];
+        historySubtitle.textContent = donations.length > 0 ? `${donations.length} donaciones encontradas` : 'No hay donaciones registradas todavía.';
+
+        if (donations.length === 0) {
+          historyList.innerHTML = '<div class="history-empty">Aún no tienes donaciones registradas en tu historial.</div>';
+          return;
+        }
+
+        donations.forEach((donation) => {
+          const item = document.createElement('div');
+          item.className = 'history-item';
+          item.innerHTML = `
+            <strong>${formatDate(donation.date)} — ${donation.blood_group || 'Grupo no especificado'}</strong>
+            <span><strong>Ubicación:</strong> ${donation.location || 'No disponible'}</span>
+            <span><strong>Notas:</strong> ${donation.notes || 'Sin observaciones'}</span>
+          `;
+          historyList.appendChild(item);
+        });
+      } catch (error) {
+        console.error('Error al cargar historial de donaciones:', error);
+        document.getElementById('historySubtitle').textContent = 'Error al cargar el historial.';
+        document.getElementById('historyList').innerHTML = '<div class="history-error">No se pudo obtener la información de historial. Verifica tu conexión e intenta nuevamente.</div>';
+      }
+    }
+
+    function initHistory() {
+      const user = getUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.getElementById('profileName').textContent = `${user.nombre} ${user.apellido}`;
+      document.getElementById('profileGroup').textContent = `Donante ${user.blood_group}`;
+
+      if (user.role === 'admin') {
+        document.getElementById('adminPageLink').style.display = 'block';
+      }
+
+      document.getElementById('logoutButton').addEventListener('click', function (event) {
+        event.preventDefault();
+        logout();
+      });
+
+      loadDonationHistory(user.id);
+    }
+
+    initHistory();
+  </script>
+</body>
+</html>
