@@ -1,13 +1,22 @@
-const pg = require('pg');
+const { Pool } = require('pg');
 
-const pool = new pg.Pool({
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || (process.env.PGUSER || 'postgres'),
-  password: process.env.DB_PASSWORD || (process.env.PGPASSWORD || ''),
-  database: process.env.DB_NAME || (process.env.PGDATABASE || 'abbo'),
-  port: parseInt(process.env.DB_PORT || (process.env.PGPORT || '5432'), 10),
+const connectionString = process.env.DATABASE_URL || null;
+const useSsl = process.env.DB_SSL === 'true' || process.env.NODE_ENV === 'production';
+const poolConfig = {
   max: 5,
-});
+  ...(connectionString
+    ? { connectionString }
+    : {
+        host: process.env.DB_HOST || 'localhost',
+        user: process.env.DB_USER || process.env.PGUSER || 'postgres',
+        password: process.env.DB_PASSWORD || process.env.PGPASSWORD || '',
+        database: process.env.DB_NAME || process.env.PGDATABASE || 'abbo',
+        port: parseInt(process.env.DB_PORT || process.env.PGPORT || '5432', 10),
+      }),
+  ssl: useSsl ? { rejectUnauthorized: false } : false,
+};
+
+const pool = new Pool(poolConfig);
 
 function mapPlaceholders(sql) {
   let idx = 0;
